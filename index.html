@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultora de Pós-Graduação - Transforme sua Carreira</title>
+  <meta name="description" content="Consultoria especializada para ajudar você a escolher a pós-graduação ideal e alavancar sua carreira.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração do Tailwind (para usar a cor laranja) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-orange': {
+              50: '#FFF8F0', // Laranja muito claro para gradiente
+              100: '#FFF3E0',
+              300: '#FFB74D',
+              500: '#F57C00', // Laranja principal
+              700: '#E65100', // Laranja escuro
+            },
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Fontes (Inter) -->
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+  <!-- Estilos CSS customizados -->
+  <style>
+    /* Adiciona scroll suave para links âncora */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Estilo para esconder/mostrar páginas */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* UI/UX Melhoria: Animação de scroll mais suave */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      /* Duração aumentada para 700ms */
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilo para o botão flutuante do WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 40px;
+      right: 40px;
+      background-color: #25D366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      /* UI/UX Melhoria: Sombra mais pronunciada */
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body class="bg-white font-sans antialiased">
+
+  <!-- =========== PÁGINA 1: LANDING PAGE (INÍCIO) =========== -->
+  <main id="homePage" class="page active">
+
+    <!-- Header -->
+    <!-- UI/UX Melhoria: Sombra mais suave e borda inferior leve -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b border-gray-100">
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold text-brand-orange-700">
+          <a href="#" onclick="showPage('homePage')">Sheila Shell | Consultora</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#sobre" class="text-gray-600 hover:text-brand-orange-500 transition-colors duration-300">Sobre Mim</a>
+          <a href="#cursos" class="text-gray-600 hover:text-brand-orange-500 transition-colors duration-300">Cursos</a>
+          <a href="#depoimentos" class="text-gray-600 hover:text-brand-orange-500 transition-colors duration-300">Depoimentos</a>
+          <a href="https://wa.me/55119XXXXXXXX" target="_blank" class="bg-brand-orange-500 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-brand-orange-700 transition-colors shadow-sm hover:shadow-lg hover:shadow-brand-orange-500/30">
+            Falar com Consultora
+          </a>
+          <button onclick="showPage('ebookPage')" class="bg-brand-orange-100 text-brand-orange-700 px-5 py-2 rounded-lg text-sm font-medium hover:bg-brand-orange-300 transition-colors">
+            Baixar E-book Gratuito
+          </button>
+        </div>
+        <!-- Botão Menu Mobile (Funcional) -->
+        <div class="md:hidden">
+          <button id="mobileMenuButton" class="text-gray-700 p-2 rounded-md hover:bg-gray-100 focus:outline-none" aria-label="Abrir menu">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <!-- Menu Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl z-40 animate-on-scroll">
+        <div class="flex flex-col space-y-4 p-6">
+          <a href="#sobre" onclick="closeMobileMenuAndScroll(event)" class="block text-lg text-gray-700 hover:text-brand-orange-500 transition-colors duration-300">Sobre Mim</a>
+          <a href="#cursos" onclick="closeMobileMenuAndScroll(event)" class="block text-lg text-gray-700 hover:text-brand-orange-500 transition-colors duration-300">Cursos</a>
+          <a href="#depoimentos" onclick="closeMobileMenuAndScroll(event)" class="block text-lg text-gray-700 hover:text-brand-orange-500 transition-colors duration-300">Depoimentos</a>
+          <hr />
+          <a href="https://wa.me/55119XXXXXXXX" target="_blank" class="w-full text-center bg-brand-orange-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-brand-orange-700 transition-colors shadow-sm">
+            Falar com Consultora
+          </a>
+          <button onclick="showPage('ebookPage')" class="w-full text-center bg-brand-orange-100 text-brand-orange-700 px-6 py-3 rounded-lg font-medium hover:bg-brand-orange-300 transition-colors">
+            Baixar E-book Gratuito
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- UI/UX Melhoria: Substituído gradiente por vídeo de fundo + overlay escuro -->
+    <section class="relative pt-16 pb-20 md:pt-24 md:pb-32 overflow-hidden">
+
+      <!-- Vídeo de Fundo -->
+      <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-2]">
+        <!-- ATENÇÃO: Substitua este link pelo seu vídeo -->
+        <source src="./video/Animação_de_Estudantes_no_Campus_Universitário.mp4" type="video/mp4">
+        O seu navegador não suporta vídeos HTML5.
+      </video>
+      <!-- Overlay Escuro -->
+      <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-[-1]"></div>
+
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <!-- Coluna de Texto -->
+        <div class="animate-on-scroll">
+          <!-- UI/UX Melhoria: Cor do texto alterada para branco -->
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            Transforme sua Carreira com a Pós-Graduação Certa
+          </h1>
+          <!-- UI/UX Melhoria: Cor do texto alterada para cinza claro -->
+          <p class="mt-6 text-lg text-gray-100 max-w-lg">
+            Minha consultoria especializada guia você pela jornada da educação continuada, encontrando o curso ideal para seus objetivos profissionais.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <!-- UI/UX Melhoria: Sombra laranja no hover do botão principal (mantido) -->
+            <a href="https://wa.me/55119XXXXXXXX" target="_blank" class="w-full sm:w-auto bg-brand-orange-500 text-white px-8 py-3 rounded-lg text-lg font-semibold text-center hover:bg-brand-orange-700 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-brand-orange-500/40 transform hover:-translate-y-1">
+              Falar com Consultora
+            </a>
+            <!-- UI/UX Melhoria: Botão secundário adaptado para fundo escuro -->
+            <button onclick="showPage('ebookPage')" class="w-full sm:w-auto bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg text-lg font-semibold text-center hover:bg-white/20 transition-colors duration-300 hover:-translate-y-1 transform">
+              Baixar E-book Gratuito
+            </button>
+          </div>
+        </div>
+        <!-- Coluna de Imagem -->
+        <div class="flex justify-center md:justify-end animate-on-scroll" style="transition-delay: 200ms;">
+          <!-- UI/UX Melhoria: Imagem arredondada (mais moderna) e com sombra colorida sutil -->
+          <img src="./img/sheilla.PNG" alt="Foto profissional da consultora Sheila Shell" class="rounded-3xl shadow-2xl shadow-brand-orange-300/30 aspect-square object-cover border-8 border-white">
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção "Sobre Mim" -->
+    <section id="sobre" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <!-- UI/UX Melhoria: Imagem vem primeiro no desktop, texto primeiro no mobile (order-2 md:order-1) -->
+        <div class="animate-on-scroll order-2 md:order-1">
+          <span class="text-brand-orange-500 font-semibold tracking-wide">QUEM SOU EU</span>
+          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-gray-900">
+            Sua parceira na jornada acadêmica e profissional
+          </h2>
+          <p class="mt-6 text-gray-700">
+            Com mais de 10 anos de experiência em orientação de carreira e educação executiva, minha missão é conectar profissionais ambiciosos às melhores oportunidades de pós-graduação do mercado.
+          </p>
+          <p class="mt-4 text-gray-700">
+            Acredito que a educação é a principal ferramenta de transformação. Meus valores são transparência, foco no aluno e busca incessante por resultados.
+          </p>
+        </div>
+        <!-- UI/UX Melhoria: Imagem com sombra mais suave -->
+        <div class="animate-on-scroll order-1 md:order-2" style="transition-delay: 200ms;">
+          <img src="https://placehold.co/600x400/FFB74D/FFFFFF?text=Sobre+Mim" alt="Sheila Shell em uma palestra" class="rounded-xl shadow-xl object-cover w-full">
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção "Cursos de Pós-Graduação" -->
+    <section id="cursos" class="py-20 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="text-brand-orange-500 font-semibold tracking-wide">O QUE OFERECEMOS</span>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-gray-900">
+          Cursos de Pós-Graduação
+        </h2>
+        <p class="mt-4 text-lg text-gray-700 max-w-3xl mx-auto">
+          Trabalho com as melhores instituições, oferecendo uma variedade de modalidades para se adaptar à sua rotina.
+        </p>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Card 1: MBA -->
+          <!-- UI/UX Melhoria: Sombra colorida no hover, transição mais suave -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-brand-orange-300/50 hover:-translate-y-2 transition-all duration-300 animate-on-scroll group">
+            <div class="bg-brand-orange-100 text-brand-orange-700 w-12 h-12 rounded-full flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110">
+              <!-- Ícone Melhorado: Briefcase (Pasta) -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">MBAs Executivos</h3>
+            <p class="mt-2 text-gray-700 text-sm">Foco em gestão, liderança e estratégia para alavancar sua carreira executiva.</p>
+          </div>
+          <!-- Card 2: Especialização -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-brand-orange-300/50 hover:-translate-y-2 transition-all duration-300 animate-on-scroll group" style="transition-delay: 100ms;">
+            <div class="bg-brand-orange-100 text-brand-orange-700 w-12 h-12 rounded-full flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110">
+              <!-- Ícone Melhorado: Laptop -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">Especializações</h3>
+            <p class="mt-2 text-gray-700 text-sm">Aprofunde-se em áreas técnicas e de alta demanda, como T.I., Marketing Digital e Finanças.</p>
+          </div>
+          <!-- Card 3: EAD -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-brand-orange-300/50 hover:-translate-y-2 transition-all duration-300 animate-on-scroll group" style="transition-delay: 200ms;">
+            <div class="bg-brand-orange-100 text-brand-orange-700 w-12 h-12 rounded-full flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110">
+              <!-- Ícone Melhorado: Globe -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5A2.5 2.5 0 0018 5.5V3.935m-14.9 0A9.001 9.001 0 0012 21a9.001 9.001 0 008.945-17.065M12 21l3.5-3.5m-7 0L12 21m-3.5-3.5l-3.5 3.5m0-14l3.5 3.5m7 0l3.5-3.5"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">Modalidade EAD</h3>
+            <p class="mt-2 text-gray-700 text-sm">Flexibilidade total para você estudar de onde estiver e no seu próprio ritmo.</p>
+          </div>
+          <!-- Card 4: Híbrido -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:shadow-brand-orange-300/50 hover:-translate-y-2 transition-all duration-300 animate-on-scroll group" style="transition-delay: 300ms;">
+            <div class="bg-brand-orange-100 text-brand-orange-700 w-12 h-12 rounded-full flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110">
+              <!-- Ícone Melhorado: Users -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-2.37M16 13a4 4 0 100-8 4 4 0 000 8zM12.586 12.586A2 2 0 1110.172 15L10 15v2a3 3 0 005.121 2.37M6 13a4 4 0 100-8 4 4 0 000 8zM2 20h5v-2a3 3 0 00-5.356-2.37"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">Modalidade Híbrida</h3>
+            <p class="mt-2 text-gray-700 text-sm">O melhor dos dois mundos: networking presencial e flexibilidade do digital.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção "Benefícios" -->
+    <section class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <span class="text-brand-orange-500 font-semibold tracking-wide">POR QUE INVESTIR?</span>
+          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-gray-900">
+            O Impacto Real na sua Carreira
+          </h2>
+          <p class="mt-6 text-gray-700">
+            Uma pós-graduação vai além do diploma. É um investimento estratégico que gera retorno rápido e duradouro.
+          </p>
+          <ul class="mt-8 space-y-6">
+            <!-- UI/UX Melhoria: Ícones temáticos -->
+            <li class="flex items-start">
+              <div class="flex-shrink-0 bg-brand-orange-100 text-brand-orange-700 w-10 h-10 rounded-lg flex items-center justify-center">
+                <!-- Ícone: Gráfico de Barras -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-semibold text-gray-900">Aumento Salarial</h4>
+                <p class="text-gray-700">Profissionais com pós podem ganhar até 150% a mais que colegas com apenas graduação.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 bg-brand-orange-100 text-brand-orange-700 w-10 h-10 rounded-lg flex items-center justify-center">
+                <!-- Ícone: Grupo de Pessoas -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-2.37M16 13a4 4 0 100-8 4 4 0 000 8zM12.586 12.586A2 2 0 1110.172 15L10 15v2a3 3 0 005.121 2.37M6 13a4 4 0 100-8 4 4 0 000 8zM2 20h5v-2a3 3 0 00-5.356-2.37"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-semibold text-gray-900">Networking de Alto Nível</h4>
+                <p class="text-gray-700">Conecte-se com professores e colegas que são referência em suas áreas.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 bg-brand-orange-100 text-brand-orange-700 w-10 h-10 rounded-lg flex items-center justify-center">
+                <!-- Ícone: Medalha -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2v12zM15 19a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2v12z"></path>
+                </svg>
+              </div>
+              <div class="ml-4">
+                <h4 class="text-lg font-semibold text-gray-900">Credibilidade e Reconhecimento</h4>
+                <p class="text-gray-700">Torne-se uma autoridade no seu campo de atuação.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="flex justify-center animate-on-scroll" style="transition-delay: 200ms;">
+          <img src="https://placehold.co/500x600/F57C00/FFFFFF?text=Benef%C3%ADcios" alt="Gráfico de crescimento de carreira" class="rounded-xl shadow-xl object-cover w-full">
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção "Depoimentos" -->
+    <section id="depoimentos" class="py-20 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-center">
+          Histórias de Sucesso
+        </h2>
+        <p class="mt-4 text-lg text-gray-700 max-w-2xl mx-auto text-center">
+          Veja o que alunos que passaram pela minha consultoria dizem.
+        </p>
+        <div class="mt-12 grid md:grid-cols-2 gap-8">
+          <!-- Depoimento 1 -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg animate-on-scroll">
+            <!-- UI/UX Melhoria: Ícone de aspas -->
+            <svg class="w-12 h-12 text-brand-orange-300 mb-4" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.593 21.407C10.593 23.36 9.219 24.5 7.406 24.5H3.5V17.5H7.406C9.219 17.5 10.593 18.64 10.593 20.593V21.407ZM10.593 20.593C10.593 19.828 10.062 19.312 9.187 19.312H5.312V22.687H7.406C8.281 22.687 9.187 22.172 9.187 21.407V20.593Z M28.593 21.407C28.593 23.36 27.219 24.5 25.406 24.5H21.5V17.5H25.406C27.219 17.5 28.593 18.64 28.593 20.593V21.407ZM28.593 20.593C28.593 19.828 28.062 19.312 27.187 19.312H23.312V22.687H25.406C26.281 22.687 27.187 22.172 27.187 21.407V20.593Z M11 13.5C11 10.046 8.313 7.5 4.812 7.5H3.5V12.5H4.812C5.906 12.5 6.812 13.156 6.812 14.156V14.687C6.812 15.687 5.906 16.5 4.812 16.5H3.5V16.5L11 13.5Z M29 13.5C29 10.046 26.313 7.5 22.812 7.5H21.5V12.5H22.812C23.906 12.5 24.812 13.156 24.812 14.156V14.687C24.812 15.687 23.906 16.5 22.812 16.5H21.5V16.5L29 13.5Z" />
+            </svg>
+            <p class="text-gray-700 italic text-lg leading-relaxed">"A consultoria da Sheila foi um divisor de águas. Eu estava perdida entre tantas opções de MBA, e ela me ajudou a encontrar o curso que realmente se alinhava com meu plano de carreira. Fui promovida 6 meses após o início!"</p>
+            <div class="mt-6 flex items-center">
+              <img src="https://placehold.co/60x60/a1a1aa/FFFFFF?text=M.B." alt="Foto de Maria B." class="w-14 h-14 rounded-full object-cover">
+              <div class="ml-4">
+                <p class="font-semibold text-gray-900">Maria B.</p>
+                <p class="text-brand-orange-500">Aluna de MBA em Gestão</p>
+              </div>
+            </div>
+          </div>
+          <!-- Depoimento 2 -->
+          <div class="bg-gray-50 p-8 rounded-xl shadow-lg animate-on-scroll" style="transition-delay: 200ms;">
+            <!-- UI/UX Melhoria: Ícone de aspas -->
+            <svg class="w-12 h-12 text-brand-orange-300 mb-4" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.593 21.407C10.593 23.36 9.219 24.5 7.406 24.5H3.5V17.5H7.406C9.219 17.5 10.593 18.64 10.593 20.593V21.407ZM10.593 20.593C10.593 19.828 10.062 19.312 9.187 19.312H5.312V22.687H7.406C8.281 22.687 9.187 22.172 9.187 21.407V20.593Z M28.593 21.407C28.593 23.36 27.219 24.5 25.406 24.5H21.5V17.5H25.406C27.219 17.5 28.593 18.64 28.593 20.593V21.407ZM28.593 20.593C28.593 19.828 28.062 19.312 27.187 19.312H23.312V22.687H25.406C26.281 22.687 27.187 22.172 27.187 21.407V20.593Z M11 13.5C11 10.046 8.313 7.5 4.812 7.5H3.5V12.5H4.812C5.906 12.5 6.812 13.156 6.812 14.156V14.687C6.812 15.687 5.906 16.5 4.812 16.5H3.5V16.5L11 13.5Z M29 13.5C29 10.046 26.313 7.5 22.812 7.5H21.5V12.5H22.812C23.906 12.5 24.812 13.156 24.812 14.156V14.687C24.812 15.687 23.906 16.5 22.812 16.5H21.5V16.5L29 13.5Z" />
+            </svg>
+            <p class="text-gray-700 italic text-lg leading-relaxed">"Eu precisava de flexibilidade para estudar e a Sheila entendeu perfeitamente. A especialização EAD que ela me indicou tem uma qualidade incrível e professores super acessíveis. Recomendo de olhos fechados."</p>
+            <div class="mt-6 flex items-center">
+              <img src="https://placehold.co/60x60/a1a1aa/FFFFFF?text=J.P." alt="Foto de João P." class="w-14 h-14 rounded-full object-cover">
+              <div class="ml-4">
+                <p class="font-semibold text-gray-900">João P.</p>
+                <p class="text-brand-orange-500">Aluno de Pós em T.I.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA para E-book -->
+    <section class="bg-brand-orange-700 text-white overflow-hidden">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <!-- UI/UX Melhoria: Sombra mais forte e leve rotação para parecer mais "real" -->
+          <img src="https://placehold.co/400x500/FFFFFF/E65100?text=Capa+E-book" alt="Mockup da capa do e-book" class="rounded-lg shadow-2xl mx-auto transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+        </div>
+        <div class="animate-on-scroll" style="transition-delay: 200ms;">
+          <h2 class="text-3xl md:text-4xl font-bold">
+            Não sabe por onde começar?
+          </h2>
+          <p class="mt-4 text-lg text-brand-orange-100">
+            Baixe meu e-book gratuito, o "Guia Completo: Como Escolher a Pós-Graduação Ideal para Sua Carreira", e dê o primeiro passo hoje mesmo.
+          </p>
+          <button onclick="showPage('ebookPage')" class="mt-8 bg-white text-brand-orange-700 px-10 py-3 rounded-lg text-lg font-semibold text-center hover:bg-gray-100 transition-colors shadow-lg transform hover:-translate-y-1">
+            Quero meu guia gratuito!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-xl font-bold text-white">Sheila Shell | Consultora</h3>
+            <p class="mt-2 text-sm">Ajudando você a construir o futuro.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-white">Links Rápidos</h4>
+            <ul class="mt-2 space-y-1 text-sm">
+              <!-- UI/UX Melhoria: Adiciona JS aos links do footer para fechar menu mobile se estiver aberto -->
+              <li><a href="#sobre" onclick="closeMobileMenuAndScroll(event)" class="hover:text-white transition-colors">Sobre Mim</a></li>
+              <li><a href="#cursos" onclick="closeMobileMenuAndScroll(event)" class="hover:text-white transition-colors">Cursos</a></li>
+              <li><a href="#depoimentos" onclick="closeMobileMenuAndScroll(event)" class="hover:text-white transition-colors">Depoimentos</a></li>
+              <li><button onclick="showPage('ebookPage')" class="hover:text-white transition-colors">Baixar E-book</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-white">Redes Sociais</h4>
+            <div class="flex space-x-4 mt-2">
+              <a href="#" class="hover:text-white transition-colors" aria-label="LinkedIn">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </a>
+              <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.667 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.227 1.669-4.771 4.919-4.919 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-gray-700 pt-8 text-center text-sm">
+          <p>&copy; 2025 Sheila Shell Consultoria. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========== PÁGINA 2: CAPTURA DE E-BOOK =========== -->
+  <section id="ebookPage" class="page bg-gray-100 min-h-screen py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+
+    <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full grid md:grid-cols-2 overflow-hidden">
+      <!-- Coluna de Conteúdo -->
+      <div class="p-8 md:p-12 order-2 md:order-1 flex flex-col justify-center">
+        <a href="#" onclick="showPage('homePage')" class="text-sm text-brand-orange-500 hover:text-brand-orange-700 transition-colors">&larr; Voltar ao site</a>
+        <h1 class="mt-4 text-3xl md:text-4xl font-extrabold text-gray-900">
+          Guia Completo: Como Escolher a Pós-Graduação Ideal
+        </h1>
+        <p class="mt-4 text-gray-700">
+          Preencha o formulário para receber seu guia gratuito e descubra como tomar a melhor decisão para sua carreira.
+        </p>
+
+        <h3 class="mt-8 text-xl font-semibold text-gray-900">O que você vai aprender:</h3>
+        <ul class="mt-4 space-y-3 text-gray-700">
+          <li class="flex items-start">
+            <svg class="w-5 h-5 text-brand-orange-500 mr-2 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Como alinhar seus objetivos com o tipo de curso (MBA vs. Especialização).
+          </li>
+          <li class="flex items-start">
+            <svg class="w-5 h-5 text-brand-orange-500 mr-2 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Análise de modalidades: Presencial, EAD ou Híbrido.
+          </li>
+          <li class="flex items-start">
+            <svg class="w-5 h-5 text-brand-orange-500 mr-2 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Como avaliar a reputação da instituição e o corpo docente.
+          </li>
+          <li class="flex items-start">
+            <svg class="w-5 h-5 text-brand-orange-500 mr-2 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Dicas para conseguir bolsas e financiar seus estudos.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Coluna do Formulário -->
+      <div class="bg-gray-50 p-8 md:p-12 order-1 md:order-2">
+
+        <!-- UI/UX Melhoria: Imagem do E-book adicionada aqui para reforço visual -->
+        <img src="https://placehold.co/300x380/FFFFFF/E65100?text=Capa+E-book" alt="Mockup do E-book" class="rounded-lg shadow-lg mx-auto mb-6 w-full max-w-xs">
+
+        <!-- Mensagem de Sucesso (escondida) -->
+        <div id="successMessage" class="hidden text-center">
+          <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="mt-4 text-2xl font-semibold text-gray-900">Download Liberado!</h3>
+          <p class="mt-2 text-gray-700">
+            Sucesso! Enviamos o e-book para o seu e-mail.
+          </p>
+          <p class="mt-4 text-sm text-gray-500">
+            Se o download não iniciar automaticamente,
+            <a href="https://placehold.co/guia-pos-graduacao.pdf" class="font-medium text-brand-orange-500 hover:underline" download="guia-pos-graduacao.pdf">clique aqui</a>.
+            (Este é um link de simulação)
+          </p>
+          <button onclick="showPage('homePage')" class="mt-6 w-full bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+            Voltar ao Início
+          </button>
+        </div>
+
+        <!-- Formulário -->
+        <form id="ebookForm" onsubmit="handleFormSubmit(event)">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Garanta seu acesso gratuito</h2>
+          <div class="space-y-4">
+            <div>
+              <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+              <!-- UI/UX Melhoria: Foco com 'ring' laranja -->
+              <input type="text" id="nome" name="nome" required class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-orange-300 focus:border-brand-orange-500">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700">E-mail</label>
+              <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-orange-300 focus:border-brand-orange-500">
+            </div>
+            <div>
+              <label for="whatsapp" class="block text-sm font-medium text-gray-700">WhatsApp (com DDD)</label>
+              <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(11) 99999-9999" class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-orange-300 focus:border-brand-orange-500">
+            </div>
+            <div>
+              <label for="area" class="block text-sm font-medium text-gray-700">Área de Interesse</label>
+              <select id="area" name="area" required class="mt-1 block w-full px-4 py-2.5 border border-gray-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-orange-300 focus:border-brand-orange-500">
+                <option value="">Selecione uma área</option>
+                <option value="gestao">Gestão e Negócios</option>
+                <option value="ti">Tecnologia da Informação</option>
+                <option value="marketing">Marketing e Vendas</option>
+                <option value="saude">Saúde</option>
+                <option value="direito">Direito</option>
+                <option value="outra">Outra</option>
+              </select>
+            </div>
+            <div class="flex items-start pt-2">
+              <input id="lgpd" name="lgpd" type="checkbox" required class="h-4 w-4 text-brand-orange-500 border-gray-300 rounded focus:ring-brand-orange-500 mt-0.5">
+              <label for="lgpd" class="ml-2 block text-sm text-gray-700">
+                Eu concordo em receber comunicações e aceito a <a href="#" class="underline hover:text-brand-orange-500">Política de Privacidade</a>.
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="mt-8 w-full bg-brand-orange-500 text-white px-6 py-3 rounded-lg text-lg font-semibold text-center hover:bg-brand-orange-700 transition-colors duration-300 shadow-lg hover:shadow-2xl hover:shadow-brand-orange-500/40 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange-500">
+            Baixar E-book Agora
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Botão Flutuante do WhatsApp -->
+  <a href="https://wa.me/55119XXXXXXXX" target="_blank" class="whatsapp-float" aria-label="Fale conosco no WhatsApp">
+    <!-- UI/UX Melhoria: Ícone do WhatsApp mais limpo e universal, com viewBox ajustado -->
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 448 512">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224-99.6 224-222 0-59.3-25.2-115-67.1-157zM223.9 439.7c-33.8 0-66.7-8.5-95.4-24.8l-6.7-4-69.8 18.3L72 379.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+    </svg>
+  </a>
+
+
+  <script>
+    // --- INÍCIO: Lógica do Menu Mobile ---
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    // Fecha o menu e rola suavemente para a âncora
+    function closeMobileMenuAndScroll(event) {
+      // Não previne o default se for um link externo, mas para âncoras, sim
+      if (event.currentTarget.hash) {
+        // Rola suavemente para o ID (o CSS 'scroll-behavior: smooth' cuida disso)
+      }
+      closeMobileMenu();
+    }
+    // --- FIM: Lógica do Menu Mobile ---
+
+
+    // Função para trocar de página (simulação de SPA)
+    function showPage(pageId) {
+      // Esconde todas as páginas
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // Mostra a página desejada
+      const activePage = document.getElementById(pageId);
+      if (activePage) {
+        activePage.classList.add('active');
+      }
+
+      // Rola para o topo
+      window.scrollTo(0, 0);
+
+      // UI/UX Melhoria: Garante que o menu mobile feche ao trocar de página
+      closeMobileMenu();
+    }
+
+    // Função para lidar com o envio do formulário
+    function handleFormSubmit(event) {
+      event.preventDefault(); // Impede o envio real do formulário
+
+      const form = document.getElementById('ebookForm');
+      const successMessage = document.getElementById('successMessage');
+
+      // Simulação de captura de dados (no console)
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      console.log("Lead Capturado:", data);
+
+      // Esconde o formulário e mostra a mensagem de sucesso
+      form.style.display = 'none';
+      successMessage.style.display = 'block';
+
+      // Simula o clique no link de download após um breve atraso
+      setTimeout(() => {
+        // Cria um link falso para simular o download
+        const fakeLink = document.createElement('a');
+        fakeLink.href = 'https://placehold.co/guia-pos-graduacao.pdf';
+        fakeLink.download = 'guia-pos-graduacao.pdf';
+        document.body.appendChild(fakeLink);
+        // fakeLink.click(); // Comentado para não iniciar um download real do placeholder
+        document.body.removeChild(fakeLink);
+      }, 1000);
+    }
+
+    // Lógica para animação de scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      // Observador para animações de scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target); // Para animar apenas uma vez
+          }
+        });
+      }, {
+        threshold: 0.1 // 10% do item visível
+      });
+
+      // Observa todos os elementos com a classe
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Adiciona o listener para o botão do menu mobile
+      if (mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+      }
+    });
+
+  </script>
+
+</body>
+
+</html>
